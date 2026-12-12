@@ -168,10 +168,9 @@ A good first contribution is a test for an invalid CLI argument, a missing measu
 | [Collectors](internal/collectors/) | HTTP timing and Linux process sampling |
 | [Runs](internal/runs/) | Statistics, storage and replay |
 | [Terminal](internal/terminal/) | Banner, dashboard and final report |
-| [Legacy](legacy/) | Archived Bash implementation |
 
 Run `go test ./...`, `go test -race ./...` and `go vet ./...` before submitting changes. The integration tests start temporary HTTP servers on loopback. See [CONTRIBUTING.md](CONTRIBUTING.md) for the manual smoke test.
 
 ## License
 
-A project license has not yet been selected.
+PerfKit is licensed under the [MIT License](LICENSE).

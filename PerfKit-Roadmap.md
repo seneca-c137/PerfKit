@@ -24,7 +24,6 @@ Keep source analysis and runtime collection independently usable. Start with a J
 | internal/runs/ | Run data, statistics, persistence and replay |
 | internal/terminal/ | Live dashboard and formatted terminal reports |
 | bin/perfkit | Compiled executable |
-| legacy/ | Archived Bash implementation |
 | analyzers/java/ | Planned Java source analysis and JVM evidence correlation |
 | workloads/sum.js | Repeatable local k6 workload and response checks |
 | examples/sum-api/ | Java 21 sample service with list and direct-loop endpoints |
@@ -45,7 +44,7 @@ Create each file when its feature starts. Install the compiled Go executable und
 
 - [x] Support interactive and direct commands, repeated requests and replay.
 - [ ] Extend tests for exit codes and invalid arguments. Run `go test ./...` and `go vet ./...`.
-- [ ] Port the archived tool catalog and aliases into Go. Add doctor as the expanded dependency check. Provide a plain menu when fzf is absent.
+- [ ] Add tool catalog search and aliases in Go. Add doctor as the expanded dependency check. Provide a plain menu when fzf is absent.
 - [x] Add a local Java example. Both /sum/list and /sum/loop should sum integers 0 through 9,999 and return 49995000.
 - [x] Implement one bounded GET with Go net/http. Capture status, connection time, time to first byte, total time and transport errors. Convert durations to milliseconds once.
 - [x] Add a basic terminal summary and raw output from day one.
@@ -227,4 +226,4 @@ go run . collect api --url http://127.0.0.1:8080/sum/list --count 3
 go run . report latest
 ~~~
 
-The current collector writes `result.json`, `samples.ndjson` and per-request files in `raw/`. The full data contract above is planned. Go timings use different measurement boundaries from the archived curl collector. Establish fresh baselines after migration.
+The current collector writes `result.json`, `samples.ndjson` and per-request files in `raw/`. The full data contract above is planned. Establish fresh baselines when measurement methods change.

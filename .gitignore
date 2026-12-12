@@ -20,7 +20,7 @@ GEMINI.md
 .env.*
 !.env.example
 
-# Generated binaries and test output (keep legacy/bin/perfkit)
+# Generated binaries and test output
 /bin/
 /perfkit
 *.test
