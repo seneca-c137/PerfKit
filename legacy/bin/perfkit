@@ -1,0 +1,87 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+
+script_path=$(realpath -- "${BASH_SOURCE[0]}")
+project_dir=$(dirname -- "$(dirname -- "$script_path")")
+source "$project_dir/lib/run.sh"
+
+usage() {
+  printf '%s\n' \
+    'Usage:' \
+    '  perfkit init' \
+    '  perfkit collect api --url URL [--count N] [--interval SECONDS]' \
+    '  perfkit report latest' \
+    '  perfkit help'
+}
+
+case "${1:-help}" in
+  init)
+    if (( $# != 1 )); then
+      echo "Usage: perfkit init" >&2
+      exit 2
+    fi
+    init_state
+    ;;
+
+  collect)
+    if [[ $# -lt 4 || $2 != api || $3 != --url || ! $4 =~ ^https?:// ]]; then
+      echo "Usage: perfkit collect api --url URL [--count N] [--interval SECONDS]" >&2
+      exit 2
+    fi
+    url=$4
+    count=1
+    interval=0
+    shift 4
+    while (( $# )); do
+      case $1 in
+        --count)
+          [[ $# -ge 2 && $2 =~ ^[1-9][0-9]*$ ]] || {
+            echo "--count must be a positive integer" >&2
+            exit 2
+          }
+          count=$2
+          shift 2
+          ;;
+        --interval)
+          [[ $# -ge 2 && $2 =~ ^([0-9]+([.][0-9]+)?|[.][0-9]+)$ ]] || {
+            echo "--interval must be a non-negative number" >&2
+            exit 2
+          }
+          interval=$2
+          shift 2
+          ;;
+        *)
+          echo "Unknown collect option: $1" >&2
+          echo "Usage: perfkit collect api --url URL [--count N] [--interval SECONDS]" >&2
+          exit 2
+          ;;
+      esac
+    done
+    source "$project_dir/collectors/api.sh"
+    collect_api "$url" "$count" "$interval"
+    ;;
+
+  report)
+    if [[ $# != 2 || $2 != latest ]]; then
+      echo "Usage: perfkit report latest" >&2
+      exit 2
+    fi
+    result="${XDG_STATE_HOME:-$HOME/.local/state}/perfkit/latest/result.json"
+    if [[ ! -f "$result" ]]; then
+      echo "No completed API checks yet." >&2
+      exit 1
+    fi
+    jq -r -f "$project_dir/reports/terminal.jq" "$result"
+    ;;
+
+  help|--help|-h)
+    usage
+    ;;
+
+  *)
+    echo "Unknown command: $1" >&2
+    usage >&2
+    exit 2
+    ;;
+esac

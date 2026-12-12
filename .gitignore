@@ -1,0 +1,35 @@
+# Local agent workspaces and instructions
+.agents/
+.codex/
+.serena/
+.claude/
+.cursor/
+.aider*
+.agent/
+agent.md
+AGENT.md
+AGENTS.md
+.agents.md
+CLAUDE.md
+GEMINI.md
+.github/copilot-instructions.md
+
+# Local credentials and overrides
+.aws/
+.env
+.env.*
+!.env.example
+
+# Generated binaries and test output (keep legacy/bin/perfkit)
+/bin/
+/perfkit
+*.test
+*.class
+/coverage.out
+/coverage.html
+
+# Local measurements and JVM artifacts
+/runs/
+*.jfr
+*.hprof
+hs_err_pid*.log
